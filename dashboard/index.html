@@ -3,29 +3,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PayPal (PYPL) Forecast — Explained Simply</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--mut:#94a3b8;--acc:#38bdf8;
---good:#34d399;--warn:#fbbf24;--bad:#f87171}
+:root{--bg:#001c4f;--card:#003087;--ink:#ffffff;--mut:#a8c8ec;--acc:#009cde;
+--good:#34d399;--warn:#ffc439;--bad:#f87171}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 background:var(--bg);color:var(--ink);line-height:1.55}
 .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
 h1{font-size:clamp(26px,4vw,40px);margin:8px 0 4px}
 .sub{color:var(--mut);max-width:720px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
-.card{background:var(--card);border:1px solid #334155;border-radius:16px;padding:18px}
+.card{background:var(--card);border:1px solid #1450a0;border-radius:16px;padding:18px}
 .card .label{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 .card .big{font-size:32px;font-weight:700;margin:4px 0}
 .card p{color:var(--mut);margin:4px 0 0;font-size:14px}
-button{background:#334155;color:var(--ink);border:0;border-radius:999px;
+button{background:#1450a0;color:var(--ink);border:0;border-radius:999px;
 padding:8px 16px;cursor:pointer;font-size:14px;margin-right:8px}
-button.on{background:var(--acc);color:#082f49;font-weight:700}
+button.on{background:var(--acc);color:#001c4f;font-weight:700}
 canvas{width:100%;height:360px;display:block}
 .bar-row{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
-.bar{height:16px;background:#334155;border-radius:8px;overflow:hidden}
+.bar{height:16px;background:#1450a0;border-radius:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc)}
 input[type=range]{width:100%}
 .small{color:var(--mut);font-size:14px}
 .verdict{border-left:4px solid var(--warn)}
-details{background:var(--card);border:1px solid #334155;border-radius:12px;
+details{background:var(--card);border:1px solid #1450a0;border-radius:12px;
 padding:12px 16px;margin:8px 0}
 summary{cursor:pointer;font-weight:600}
 a{color:var(--acc)}
@@ -127,21 +127,21 @@ function draw(){
   const W=cv.width,H=cv.height,L=56,R=14,T=14,B=30;
   const n = pts.length + fpts.length;
   const X=i=>L+(W-L-R)*i/(n-1), Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
-  ctx.clearRect(0,0,W,H); ctx.font='12px system-ui'; ctx.fillStyle='#94a3b8';
+  ctx.clearRect(0,0,W,H); ctx.font='12px system-ui'; ctx.fillStyle='#a8c8ec';
   for(let g=0;g<=4;g++){const v=mn+(mx-mn)*g/4,y=Y(v);
-    ctx.strokeStyle='#334155';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();
+    ctx.strokeStyle='#1450a0';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();
     ctx.fillText('$'+v.toFixed(0),6,y+4);}
   if(showFc){ctx.beginPath();
     fc.forEach((p,i)=>{const x=X(pts.length+i);i?ctx.lineTo(x,Y(p[3])):ctx.moveTo(x,Y(p[3]));});
     [...fc].reverse().forEach((p,i)=>ctx.lineTo(X(pts.length+fc.length-1-i),Y(p[2])));
     ctx.closePath();ctx.fillStyle='rgba(56,189,248,.18)';ctx.fill();}
   ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
-  ctx.strokeStyle='#f1f5f9';ctx.lineWidth=2;ctx.stroke();
+  ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.stroke();
   if(showFc){ctx.beginPath();ctx.setLineDash([6,4]);
     ctx.moveTo(X(pts.length-1),Y(pts[pts.length-1]));
     fpts.forEach((v,i)=>ctx.lineTo(X(pts.length+i),Y(v)));
-    ctx.strokeStyle='#38bdf8';ctx.stroke();ctx.setLineDash([]);}
-  ctx.fillStyle='#94a3b8';
+    ctx.strokeStyle='#009cde';ctx.stroke();ctx.setLineDash([]);}
+  ctx.fillStyle='#a8c8ec';
   ctx.fillText(data[0][0],L,H-8);
   const endLabel = showFc?fc[fc.length-1][0]:data[data.length-1][0];
   ctx.fillText(endLabel,W-R-70,H-8);
