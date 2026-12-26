@@ -1,5 +1,7 @@
 # PayPal Fintech Forecasting with ML & AI
 
+[![CI/CD](https://github.com/pranshushrivastava10/paypal-fintech-forecasting-ml/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/pranshushrivastava10/paypal-fintech-forecasting-ml/actions/workflows/ci-cd.yml)
+
 Forecasting a real fintech company's daily price and risk with machine
 learning — benchmarked honestly against simple baselines, walk-forward
 validated, and explained in plain English for non-technical readers.
@@ -94,3 +96,10 @@ pip install pandas numpy scikit-learn statsmodels matplotlib
 # place PYPL.csv in data/ (Kaggle dataset above), then:
 python src/forecasting.py
 ```
+
+## CI/CD (GitHub Actions)
+Every push/PR to `main` runs `.github/workflows/ci-cd.yml`:
+- **CI** — Python 3.11 + 3.12, installs `requirements.txt`, compile-checks,
+  and runs `pytest` (feature no-look-ahead test, metrics sanity, artifact checks).
+- **CD** — on push to `main` after CI passes, deploys the dashboard to
+  GitHub Pages automatically. No manual publishing step.
