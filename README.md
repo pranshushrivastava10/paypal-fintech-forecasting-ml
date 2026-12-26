@@ -4,7 +4,7 @@ Forecasting a real fintech company's daily price and risk with machine
 learning — benchmarked honestly against simple baselines, walk-forward
 validated, and explained in plain English for non-technical readers.
 
-**Live dashboard:** open `dashboard/index.html` (interactive, no install)
+**Live dashboard:** https://pranshushrivastava10.github.io/paypal-fintech-forecasting-ml/dashboard/ (interactive, plain English, no install)
 **Kaggle notebook:** https://www.kaggle.com/code/pranshushrivas/paypal-fintech-forecasting-with-ml-and-ai
 **GitHub repo:** https://github.com/pranshushrivastava10/paypal-fintech-forecasting-ml
 **Data:** [PayPal (PYPL) Stock Market Dataset on Kaggle](https://www.kaggle.com/datasets/hassanjameelahmed/paypal-pypl-stock-market-dataset)
