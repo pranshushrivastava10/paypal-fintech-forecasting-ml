@@ -1,0 +1,5 @@
+data/*.csv
+__pycache__/
+*.pyc
+outputs/*.csv
+!outputs/forecast_30d.csv
